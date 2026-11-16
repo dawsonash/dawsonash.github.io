@@ -263,6 +263,7 @@ export const timeline = [
   { year: 'Certification', title: 'NVIDIA Deep Learning', logo: '/logos/nvidia.svg', desc: '2025 - Completed NVIDIA’s Fundamentals of Deep Learning. Built and trained a CNN in PyTorch on GPU cloud.' },
   { year: 'Internship', title: 'Digital Accessibility Office SWE', logo: '/logos/cu-boulder.svg', desc: '2026 - Built a TUI to streamline student captioning, then rebuilt it as DAO Tools (an internal webapp on WhisperX and on-demand GPU) and designed its interface.' },
   { year: 'Job', title: 'Pattern Labs', logo: '/logos/pattern-labs.png', desc: '2026 - Deploying and operating autonomous robots at Denver International Airport.' },
+  { year: 'Job', title: 'Digital Accessibility Specialist', logo: '/logos/cu-boulder.svg', desc: '2026 - Maintaining the DAO Tools codebase I built over the internship, running user testing, and providing human review for video captioning.' },
 ]
 
 export const socialLinks = [

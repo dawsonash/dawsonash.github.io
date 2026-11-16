@@ -4,7 +4,7 @@ export default function Work() {
   return (
     <section id="work" className="work">
       <div className="work__head">
-        <h2>Selected Work</h2>
+        <h2>Selected Projects</h2>
       </div>
 
       {workItems.map(({ title, slug, blurb }) => (
