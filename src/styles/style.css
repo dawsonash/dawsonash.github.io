@@ -451,7 +451,9 @@ body.is-scrolled .nav {
   transition: color 0.3s ease;
 }
 
-@media (hover: hover) and (min-width: 761px) {
+/* Horizontal only once every column has room for its text; below this the
+   timeline stays a vertical stack (see the max-width: 1199px block). */
+@media (hover: hover) and (min-width: 1200px) {
   .tl-desc {
     max-height: 0;
     margin-top: 0;
@@ -460,7 +462,7 @@ body.is-scrolled .nav {
     transition: max-height 0.35s var(--ease), opacity 0.3s ease, margin-top 0.35s var(--ease), color 0.3s ease;
   }
   .tl-item:hover .tl-desc {
-    max-height: 160px;
+    max-height: 400px;
     margin-top: 14px;
     opacity: 1;
   }
@@ -485,7 +487,7 @@ body.is-scrolled .nav {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1199px) {
   .timeline-line { display: none; }
 
   .timeline {
