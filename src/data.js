@@ -21,9 +21,19 @@ export const roles = [
 
 export const workItems = [
   {
+    title: 'Shepard',
+    slug: 'shepard',
+    blurb: 'A ranch drone I’m building in simulation first, including the fake drone footage I train its cattle detector on.',
+  },
+  {
     title: 'DAO Tools',
     slug: 'dao-tools',
     blurb: 'The captioning pipeline for CU’s Digital Accessibility Office, on GPU infrastructure that starts per file and tears itself down after.',
+  },
+  {
+    title: 'NBA Player Archetypes',
+    slug: 'nba-archetypes',
+    blurb: 'A class project grouping NBA players by how they actually play, using 13 seasons of stats.',
   },
   {
     title: 'HomeTV',
@@ -40,6 +50,92 @@ export const workItems = [
 // Case-study content for each project page, keyed by slug.
 // Section 01 renders, then the supporting shot, then section 02, then the outcome.
 export const projects = {
+  shepard: {
+    caseNo: '06',
+    title: 'Shepard',
+    year: '2026',
+    tagline: 'I want to build a drone that checks on a ranch’s cattle by itself. Before spending money on hardware, I built a simulator of the whole thing, including a 3D copy of the ranch that makes training footage for the vision model.',
+    role: 'Solo design & build',
+    stack: 'Unreal Engine 5 · Cesium · Python · YOLO11 · PX4',
+    status: 'In progress',
+    cover: '/projects/shepard-cover.jpg',
+    logo: '/logos/shepard.svg',
+    shot: '/projects/shepard-scene.jpg',
+    sections: [
+      {
+        label: 'Problem',
+        paragraphs: [
+          'The idea is a drone that lives in a dock out on the ranch, takes off on a schedule, and reports back head counts, broken fences, predators and cows that look sick. Two things had to work before I bought anything. The drone needs to be able to spot cattle from the air, and it needs to cover thousands of acres on one battery.',
+          'I couldn’t test either one for real. Nobody has labeled drone footage of this herd lying around, and testing flight routes would mean weeks of flying over live cattle. So I started with a simulator.',
+        ],
+      },
+      {
+        label: 'Synthetic data',
+        paragraphs: [
+          'I rebuilt the ranch in Unreal Engine 5, using Cesium to pull in the real terrain and satellite imagery. The pastures, fences, water tanks and dock all come from one map file that the rest of the project uses too, and a Python script places them on the ground. That mattered because there are 31 km of fence and I wasn’t going to draw them by hand. The cows come from the flight sim’s herd model, so they graze, stand and lie down where the sim says they are.',
+          'Then a virtual camera flies the same survey route the real drone would: pointed straight down from 100 m, with each photo overlapping the last by 70%. Because it’s a simulation, I know exactly where every cow is, so every image comes out already labeled with a box around each cow, plus its pose, coat color and whether it’s sick. Changing the random seed moves the herd around and changing the time of day moves the shadows. One script gave me seven datasets, 2,016 images with 2,222 labeled cows, without labeling anything by hand. The same setup renders the short clips that show up with alerts on the dashboard, including a thermal version for night flights.',
+        ],
+        shot: {
+          src: '/projects/shepard-detector-poster.jpg',
+          video: '/projects/shepard-detector.mp4',
+          alt: 'Rendered drone frames over a herd, with the detector’s boxes and a running count against ground truth',
+          caption: 'The detector running on a pasture it never saw during training. The blue boxes are what the model found, and the count in the corner is checked against where the cows actually are.',
+        },
+      },
+      {
+        label: 'Detector',
+        paragraphs: [
+          'I trained a YOLO11s model only on the rendered images, using one pasture, and tested it on a different pasture with a different herd. I kept each dataset together instead of mixing images between training and testing, since neighboring photos show the same cows and the test would have been too easy otherwise. On the new pasture it found 98% of the cows, 98% of what it flagged really were cows, and it got the count exactly right in 284 of 288 images. Stitching the detections across the whole flight, it counted 71 cows in a herd of 70.',
+          'Those results are on rendered images, though. Every cow is the same 3D model, it’s always one season, and the weather is always clear. Real drone photos of real cattle will be harder, and I expect the numbers to drop.',
+        ],
+      },
+      {
+        label: 'Flight simulator',
+        paragraphs: [
+          'The rest of the simulator is in Python. It has herds that wander toward water, fences that break, sick cows and a coyote, plus wind, battery limits and spots with no radio signal. The route planner only gets to use what the camera has actually seen, so the same code should work on a real ranch. It picks between full surveys, quick herd checks, fence patrols and searches outside the fence, based on what’s most overdue and what fits on one battery. The missions also run on PX4, the autopilot software real drones use.',
+        ],
+        shot: {
+          src: '/projects/shepard-dashboard.gif',
+          alt: 'The Shepard dashboard cycling through its views: overview, head count, alerts, herd trends, flight log and map layers',
+          caption: 'The dashboard after a simulated week. It flips through the flight queue (you can drag flights to reorder them), the head count, alerts, herd trends, the flight log and the map layers.',
+        },
+      },
+    ],
+    outcome: 'To compare route planners, I ran each one through the same 20 random days. With a flight every two hours, the new planner found 18 of 20 fence breaks (the simple back-and-forth survey found 14), found them about an hour sooner, and spotted 55% of the cows that got out, where the old one saw none. It still misses about half the coyotes. Next up is trying the detector on real drone photos.',
+    next: { title: 'DAO Tools', slug: 'dao-tools' },
+  },
+  'nba-archetypes': {
+    caseNo: '07',
+    title: 'NBA Player Archetypes',
+    year: '2026',
+    tagline: 'Our data mining class project. We used 13 seasons of NBA stats to sort players by how they actually play instead of by position, then checked whether a team’s mix of player types has anything to do with winning.',
+    role: 'Data mining · team project, CU Boulder',
+    stack: 'Python · pandas · scikit-learn · PCA · K-Means',
+    liveUrl: '/nba-player-archetypes-report.pdf',
+    liveLabel: 'Report',
+    repoUrl: 'https://github.com/haejeg/nba-player-archetypes-and-clustering',
+    cover: '/projects/nba-archetypes-cover.jpg',
+    logo: '/logos/nba-archetypes.svg',
+    shot: '/projects/nba-archetypes-players.jpg',
+    sections: [
+      {
+        label: 'Problem',
+        paragraphs: [
+          'Positions don’t say much about how someone plays anymore. Some centers run the offense, some point guards spend most of their time at the rim, and two players listed at the same position can play completely differently.',
+          'For our CSCI 4502 (Data Mining) final project, we wanted to let the data group players instead, and then see if those groups tell you anything about which teams win.',
+        ],
+      },
+      {
+        label: 'Approach',
+        paragraphs: [
+          'We pulled every player with at least 500 minutes from 2013-14 to 2025-26 (4,679 player-seasons) from Basketball-Reference and the NBA stats API. Each season was standardized on its own so the rise of the three-pointer didn’t take over the results. Then we used PCA to cut the stats down to seven components and clustered them with K-Means. Eight groups held up best: Primary Creators, Secondary Creators, Pass-first Guards, Floor Spacers, Defensive Wings, Hub Bigs, Rim-running Centers and Stretch/Role Bigs.',
+          'My parts were expanding the data from one season to all thirteen, moving the PCA, clustering and decision tree over to the multi-season data, building a percentile-based decision tree as a second opinion on the clusters, and building the website for the results. On the site you can see every player-season ranked against others in the same group, find players who don’t fit their group, and look up which past teams were built most like a given team.',
+        ],
+      },
+    ],
+    outcome: 'The groups describe players better than positions do, but they didn’t explain winning. A team’s mix of player types only accounted for about 10% of the difference in win percentage, and two teams built almost the same way finished 20 points apart. What did line up with winning was having players who don’t fit their group. Teams with one of those in the rotation won 54% of their games compared with 48%. The full details are in our report.',
+    next: { title: 'HomeTV', slug: 'hometv' },
+  },
   integral: {
     caseNo: '01',
     title: 'Integral',
@@ -69,7 +165,7 @@ export const projects = {
       },
     ],
     outcome: 'A workflow that used to be tedious and ceremonial is now low-stakes and routine. There is no infrastructure to run for a usability test, people use your app the way they would outside a testing environment, and what comes back arrives aggregated: trends you can read at a glance instead of a folder of recordings to watch one at a time. The hosted version is offline now, but the code is on GitHub.',
-    next: { title: 'DAO Tools', slug: 'dao-tools' },
+    next: { title: 'Shepard', slug: 'shepard' },
   },
   'dao-tools': {
     caseNo: '02',
@@ -102,7 +198,7 @@ export const projects = {
       caption: 'DAOTUI, the first generation. A one-time setup wizard replaced the bash script students were handed.',
     },
     outcome: 'In real use at the Digital Accessibility Office. Idle GPU billing and orphaned storage are gone because teardown is part of the pipeline rather than something a person remembers to do, and the people running it no longer need a terminal to do their job.',
-    next: { title: 'HomeTV', slug: 'hometv' },
+    next: { title: 'NBA Player Archetypes', slug: 'nba-archetypes' },
   },
   'function-finder': {
     caseNo: '03',

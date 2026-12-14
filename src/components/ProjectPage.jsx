@@ -19,7 +19,21 @@ function Section({ label, paragraphs, shot }) {
       {shot && (
         <section className="project-shot">
           <div className="project-shot__frame">
-            <img className="project-shot__img" src={shot.src} alt={shot.alt || label} loading="lazy" />
+            {shot.video ? (
+              <video
+                className="project-shot__img"
+                src={shot.video}
+                poster={shot.src}
+                aria-label={shot.alt || label}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : (
+              <img className="project-shot__img" src={shot.src} alt={shot.alt || label} loading="lazy" />
+            )}
           </div>
           {shot.caption && <p className="project-shot__caption">{shot.caption}</p>}
         </section>
